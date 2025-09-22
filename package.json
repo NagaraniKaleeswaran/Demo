@@ -1,0 +1,24 @@
+{
+  "name": "email-ingestion-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "@prisma/client": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "shadcn-ui": "latest"
+  },
+  "devDependencies": {
+    "@testing-library/react": "latest",
+    "@types/react": "19.1.13",
+    "jest": "latest",
+    "prisma": "latest",
+    "typescript": "latest"
+  }
+}

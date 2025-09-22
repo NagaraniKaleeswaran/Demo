@@ -1,0 +1,38 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Project {
+  id      Int     @id @default(autoincrement())
+  name    String
+  emails  Email[]
+}
+
+model Sender {
+  id     Int    @id @default(autoincrement())
+  email  String @unique
+  emails Email[]
+}
+
+model Email {
+  id          Int          @id @default(autoincrement())
+  subject     String
+  body        String
+  project     Project?     @relation(fields: [projectId], references: [id])
+  projectId   Int?
+  sender      Sender       @relation(fields: [senderId], references: [id])
+  senderId    Int
+  attachments Attachment[]
+}
+
+model Attachment {
+  id      Int   @id @default(autoincrement())
+  url     String
+  email   Email @relation(fields: [emailId], references: [id])
+  emailId Int
+}
